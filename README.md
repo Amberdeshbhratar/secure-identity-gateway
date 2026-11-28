@@ -6,7 +6,17 @@ A production-style, Go-based identity-aware reverse proxy. The gateway will auth
 
 **Foundation milestone in progress.** The repository currently contains a configurable HTTP service with structured JSON logs, liveness/readiness endpoints, and graceful shutdown. It does **not** authenticate requests or proxy upstream traffic yet; neither endpoint should be exposed as an identity gateway.
 
+## Project demo
+
+The intended request path is shown below. Later milestones will turn each highlighted stage into a tested implementation.
+
+![Gateway request flow](docs/images/gateway-demo-flow.png)
+
 ## Architecture and roadmap
+
+The high-level design places the gateway at the trust boundary. Identity-provider, JWKS, and observability integrations are external dependencies; LDAP/Active Directory is explicitly a later milestone.
+
+![High-level design](docs/images/high-level-design.png)
 
 ```text
 Client -> Secure Identity Gateway -> protected downstream services
